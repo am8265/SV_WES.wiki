@@ -15,3 +15,18 @@ Use ExomeDepth (ED) and Panel.cnMOPS functions to generate read count data from 
 e.g.
 
 `scripts/exomeDepthAnalysis.R -k IDTERPv1 -g mixed -a mixed.cases.chgvid.txt -b mixed.ctrl.chgvid.txt -m mixed.ProbandOrSiblingMapParents.txt -c counts.IDT_CMA.final.rds -f 1 -t 58`
+
+The output will be ranked cnv calls .csv files, .rds files.
+
+### panelcnMOPS:Calling CNVs from read count data.
+
+1. A reference set is created as in ED, however we used same all control parents for each case exome.
+
+`scripts/panelcnMOPSAnalysis_rw150_case_control_opt.R -k <exomeKit> -g <gender> -a <txtFileOfCaseRDAPaths> -b <txtFileOfCtrlRDAPaths> -f <startIndexOfCase> -t <stopIndexOfCase>`
+
+e.g.
+
+`scripts/panelcnMOPSAnalysis_rw150_case_control_opt.R -k IDTERPv1 -g mixed -a casesRDAPath.mixed.txt -b ctrlRDAPath.mixed.txt -f 1 -t 58`
+
+
+
