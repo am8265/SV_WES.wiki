@@ -48,5 +48,56 @@ e.g.
 `scripts/joinpanelCNMOPSandED.v2.R -g M -m /nfs/seqscratch12/am5153/SV_WES/panelcnMOPS/LOGS_2/resulttable_IDTERPv1_mixed_samples_1_50_0.985_50_quant_quant_del058_rw150.Rds -a /nfs/seqscratch12/am5153/SV_WES/panelcnMOPS/LOGS_2/resulttable_IDTERPv1_M_samples_1_32_0.985_50_quant_quant_del058_rw150.Rds -b ED.mixed.txt -c ED.male.txt -f 1 -t 32`
 
 
-### 
+### Convert InnerJoinEDAndcnMOPS.csv to .bed 
+
+The output .bed would be used as input to AnnotSV for functional annotation of SVs, ACMG rank, and SV freq in external dbase.
+
+
+
+/nfs/seqscratch12/am5153/SV_WES/scripts/createAnnotSvInput.R -i <txtFileofPathToInnerJoinCSVs> -f 1 -t 50
+
+e.g.
+
+`/nfs/seqscratch12/am5153/SV_WES/scripts/createAnnotSvInput.R -i pathToInnerJoin.coschiz.txt -f 1 -t 50`
+
+### Convert InnerJoinEDAndcnMOPS.bed to InnerJoinEDAndcnMOPS.vcf (dummy vcf)
+
+Needed for SURVIVOR (or other similar tool) merging across a cohort of case vcf to create a multisample exomeSV VCF.
+
+e.g.
+
+`python3.6 bedToVCF.py coschiz436501.167407.innerJoin.bed`
+
+output coschiz436501.167407.innerJoin.del.vcf and coschiz436501.167407.innerJoin.dup.vcf
+
+### SURVIVOR merge across a cohort of case dummy vcf 
+
+e.g.
+
+`bash survivor_merge.sh list.dup.vcf.end500.36.txt coschiz.dup.36`
+
+### Frequency Filter for finding RareSVs across multisample vcf.gz
+
+output filtered-multisample.vcf.gz
+
+### AnnotSV
+
+1. InnerJoinEDAndcnMOPS.bed  would be used as input to AnnotSV for functional annotation of SVs, ACMG rank, and SV freq in external dbase.
+
+2. filtered-multisample.vcf.gz is annotated with AnnotSV.
+
+### Curation of Pathogenic SV and visualisation
+
+`scripts/PlotSVFromED.R -i <tsvFileOfSVIntervalsAndPathToED.rds> -f <startIndex> -t <endIndex>`
+
+e.g.
+
+`scripts/PlotSVFromED.R -i ../plotSV.family.coschiz.3.txt -f 1 -t 24`
+
+
+
+
+
+
+
 
