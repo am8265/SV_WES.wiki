@@ -37,12 +37,16 @@ Note: Cases are run with matched gender & mixed gender for ED and panelCNMOPs ca
 ### Innerjoin and OuterJoin of ED outerJoin & panelcnMOPs outerJoin
 
 
-1. Outer Join of mixed and gender matched ED.
+1. Outer Join of mixed and gender matched ED. (.csv)
 
-2. Outer Join of mixed and gender matched panelCNMOPs.
+2. Outer Join of mixed and gender matched panelCNMOPs.(.csv)
 
-3. InnerJoin and OuterJoin of output csv of step1 & step2.
+3. **InnerJoin** and OuterJoin of output csv of step1 & step2.
+
+e.g. 
+
+`scripts/joinpanelCNMOPSandED.v2.R -g M -m /nfs/seqscratch12/am5153/SV_WES/panelcnMOPS/LOGS_2/resulttable_IDTERPv1_mixed_samples_1_50_0.985_50_quant_quant_del058_rw150.Rds -a /nfs/seqscratch12/am5153/SV_WES/panelcnMOPS/LOGS_2/resulttable_IDTERPv1_M_samples_1_32_0.985_50_quant_quant_del058_rw150.Rds -b ED.mixed.txt -c ED.male.txt -f 1 -t 32`
 
 
-
+### 
 
