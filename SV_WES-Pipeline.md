@@ -10,7 +10,7 @@ Use ExomeDepth (ED) and Panel.cnMOPS functions to generate read count data from 
 
 3. Rank CNVs by confidence level (Bayes Factor).
 
-`scripts/exomeDepthAnalysis.R -k <exomeKit> -g <gender> -m <tsvFileProbandMapToParentsFamily> -a <txtFileOfCase> -b <txtFileOfCtrl> -c <pathToCtrlAndCaseReadCtRDS> <-f <startIndexOfCase> -t <stopIndexOfCase>`
+`scripts/exomeDepthAnalysis.R -k <exomeKit> -g <gender> -m <tsvFileProbandMapToParentsFamily> -a <txtFileOfCase> -b <txtFileOfCtrl> -c <pathToCtrlAndCaseReadCtRDS> -f <startIndexOfCase> -t <stopIndexOfCase>`
 
 e.g.
 
@@ -27,6 +27,22 @@ The output will be ranked cnv calls .csv files, .rds files.
 e.g.
 
 `scripts/panelcnMOPSAnalysis_rw150_case_control_opt.R -k IDTERPv1 -g mixed -a casesRDAPath.mixed.txt -b ctrlRDAPath.mixed.txt -f 1 -t 58`
+
+Output are 2 result .rds files (list, **table**), poorQualExons.RDS, .log files 
+
+Note: Cases are run with matched gender & mixed gender for ED and panelCNMOPs callers
+
+
+
+### Innerjoin and OuterJoin of ED outerJoin & panelcnMOPs outerJoin
+
+
+1. Outer Join of mixed and gender matched ED.
+
+2. Outer Join of mixed and gender matched panelCNMOPs.
+
+3. InnerJoin and OuterJoin of output csv of step1 & step2.
+
 
 
 
